@@ -1,0 +1,10 @@
+{
+  "name": "Forma Productivity OS",
+  "short_name": "Forma",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "description": "A local-first personal productivity operating system.",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

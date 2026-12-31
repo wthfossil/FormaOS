@@ -1,6 +1,6 @@
 import type { AppState } from "./types";
 
-const DB_NAME = "kairos-productivity-os";
+const DB_NAME = "forma-productivity-os";
 const STORE_NAME = "app-state";
 const KEY = "current";
 

@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.1.0 — Kairos MVP
-
-- Added the local-first Kairos productivity OS with dashboard, task matrix, planning, time audit, distractions, processes, weekly review, and settings.
-- Added native IndexedDB persistence, starter data, JSON backup/restore, CSV exports, and data-safe import merging.
-- Added responsive navigation, dark/light themes, service-worker caching, and installable web manifest.
+## Unreleased
+- Rebranded the product from Kairos to Forma without changing the repository name.
+- Corrected component aliases and added Vercel SPA routing.
+- Removed platform-specific Vite development plugins.
+- Switched calendar date keys to local dates.
+- Added a legacy IndexedDB read path to preserve existing Kairos data.

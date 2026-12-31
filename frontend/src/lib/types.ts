@@ -87,13 +87,20 @@ export interface AppState {
   settings: AppSettings;
 }
 
-export const todayIso = () => new Date().toISOString().slice(0, 10);
+const localDate = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+export const todayIso = () => localDate(new Date());
 export const weekKey = (date = new Date()) => {
   const d = new Date(date);
   const monday = new Date(d);
   const day = d.getDay() || 7;
   monday.setDate(d.getDate() - day + 1);
-  return monday.toISOString().slice(0, 10);
+  return localDate(monday);
 };
 export const uid = () => crypto.randomUUID();
 

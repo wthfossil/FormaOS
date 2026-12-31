@@ -33,7 +33,7 @@ Build with `yarn build`. Output: `frontend/dist`.
 | Build Command | `yarn build` |
 | Output Directory | `dist` |
 
-The root `vercel.json` rewrites client-side routes to `index.html`. No environment variables are required.
+`frontend/vercel.json` rewrites client-side routes to `index.html`. No environment variables are required.
 
 Export a JSON backup before clearing browser data or moving to another device.
 

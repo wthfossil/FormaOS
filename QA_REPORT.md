@@ -1,22 +1,17 @@
-# QA Report
+# QA status
 
-## Scope
+This is a code-level review, not a claim that a production build or browser test suite was executed.
 
-The MVP was built as a client-only Vite application. Data is stored in IndexedDB and the FastAPI template status route remains available for platform smoke checks; the product UI does not require the backend.
+## Static review findings
+- The frontend is a client-only Vite/React app; the FastAPI/MongoDB scaffold is not used by it.
+- UI imports referenced `@/components/ui`, but the checked-in directory is `src/component/ui`. Imports and shadcn aliases were corrected.
+- Product identifiers and export filenames were updated to Forma.
+- Calendar date keys now use local calendar dates rather than UTC ISO slicing.
+- Vercel SPA rewrites are included for direct navigation to client-side routes.
 
-## Verified flows
-
-- Task quick-add, completion, search, Eisenhower quadrant rendering, edit, duplicate, and deletion confirmation.
-- Daily blocks with calculated durations and conflict warning.
-- Weekly outcomes with progress and actual-hour logging.
-- Live timer stop/log and manual time entries with category distribution.
-- Full-screen Focus Mode entry, Escape exit, Keep working, and Stop & log behavior.
-- Distraction capture, resolution status, total lost time, and recurring signal grouping.
-- Eight-step weekly review save/history.
-- JSON export, JSON merge restore, tasks/time CSV exports, theme switching, and reset confirmation.
-- Responsive sidebar/mobile navigation and service-worker registration.
-
-## Known limitations
-
-- Browser IndexedDB cannot be inspected from a static-only deployment without browser developer tools; the settings surface reports its local-first state.
-- The PWA service worker caches the shell after first load; a first-ever offline launch requires one online visit to install the cache.
+## Manual verification required
+- Run `yarn install` and `yarn build` from `frontend/`.
+- Run `yarn lint` and review remaining findings.
+- Test task CRUD, daily blocks, weekly outcomes, timers, focus mode, distractions, weekly review, backup/restore, and themes.
+- Test mobile navigation and refresh each client-side route.
+- Verify IndexedDB persistence and service-worker offline behavior in a browser.

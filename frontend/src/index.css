@@ -138,8 +138,8 @@
   }
 }
 
-@keyframes kairos-pulse { 0%, 100% { opacity: .55; transform: scale(.95); } 50% { opacity: 1; transform: scale(1); } }
-.animate-kairos-pulse { animation: kairos-pulse 2.4s ease-in-out infinite; }
+@keyframes forma-pulse { 0%, 100% { opacity: .55; transform: scale(.95); } 50% { opacity: 1; transform: scale(1); } }
+.animate-forma-pulse { animation: forma-pulse 2.4s ease-in-out infinite; }
 .font-mono,
 .numeric-readout {
   font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace !important;

@@ -1,19 +1,19 @@
-# Release Readiness
+# Release readiness
 
-## Ready
+Forma is a static client-side Vite application. It does not currently require the FastAPI/MongoDB scaffold, external APIs, credentials, or environment variables.
 
-- Static Vercel-compatible Vite frontend with no required backend, authentication, secrets, or paid integrations.
-- Local data model is versioned and persisted in IndexedDB under `kairos-productivity-os`.
-- JSON backup and non-destructive import are available before device migration.
-- PWA manifest and service worker are included in `frontend/public`.
-- Responsive layout supports desktop sidebar and compact mobile navigation.
+## Vercel
+- Framework preset: Vite
+- Root directory: `frontend`
+- Install command: `yarn install`
+- Build command: `yarn build`
+- Output directory: `dist`
 
-## Deploy
-
-Use the existing Vite project configuration. Build with `cd frontend && yarn build`, then configure Vercel with `frontend` as the project root and the standard Vite output directory. All app routes should rewrite to `index.html` for direct navigation to `/tasks`, `/daily`, and the other views.
+The repository-root `vercel.json` rewrites client-side routes to `/index.html`.
 
 ## Before launch
-
-1. Test an install and reload with the browser offline.
-2. Export a JSON backup from a real device before clearing browser storage.
-3. Configure the Vercel SPA rewrite for BrowserRouter paths.
+1. Run a clean dependency install and production build.
+2. Run lint and resolve relevant findings.
+3. Complete the manual checks in `QA_REPORT.md`.
+4. Test route refreshes, mobile layout, browser storage, backup/restore, and PWA behavior.
+5. State clearly that data is stored per browser and does not sync across devices.

@@ -9,13 +9,9 @@ const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: [
-      { find: "@", replacement: path.resolve(projectRoot, "src") },
-      { find: /^lucide-react$/, replacement: path.resolve(projectRoot, "src/lib/lucide-react.tsx") },
-      { find: "lucide-react-upstream", replacement: path.resolve(projectRoot, "node_modules/lucide-react") },
-      { find: /^recharts$/, replacement: path.resolve(projectRoot, "src/lib/recharts.tsx") },
-      { find: "recharts-upstream", replacement: path.resolve(projectRoot, "node_modules/recharts") },
-    ],
+    alias: {
+      "@": path.resolve(projectRoot, "src"),
+    },
   },
   server: {
     host: true,
